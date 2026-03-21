@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ0210_01,FZ021의 공동고객 확인 완료 시,-,신건 발신자에게 [WIPSFEE] 공동출원인 확인요청 메일 발송,-,true

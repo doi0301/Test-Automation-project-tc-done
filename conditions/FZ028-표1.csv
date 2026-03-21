@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ028_01,FZ027 조건 부합,연동고객 리마인더 발송 시,IPAZON 연동전용 리마인더 메일 전송,-,true

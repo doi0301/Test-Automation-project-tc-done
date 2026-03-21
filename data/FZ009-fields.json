@@ -1,0 +1,169 @@
+{
+  "screen_code": "FZ009",
+  "screen_name": "접수·현황 출력 항목",
+  "db_tables": [
+    "ipazon.tbl_work_dtl_rght"
+  ],
+  "fields": [
+    {
+      "iz_name": "국가",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "ctry",
+      "direction": "receive",
+      "format": "텍스트(VARCHAR 100)",
+      "tc_note": "WIPSFee Ack 수신 시 업데이트됨"
+    },
+    {
+      "iz_name": "출원번호",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "appl_num",
+      "direction": "receive",
+      "format": "텍스트(VARCHAR 2000)",
+      "tc_note": "복수값 줄바꿈 처리 여부 확인 필요"
+    },
+    {
+      "iz_name": "출원일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "appl_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "등록번호",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "grt_num",
+      "direction": "receive",
+      "format": "텍스트(VARCHAR 2000)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "등록일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "grt_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "존속기간만료일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "expire_dt",
+      "direction": "both",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": "데이터 정합성 TC 필수 — WIPSFee Ack 수신 시 업데이트됨, 화면 표시값과 DB값 일치 확인"
+    },
+    {
+      "iz_name": "명칭",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "title",
+      "direction": "receive",
+      "format": "텍스트(VARCHAR 2000)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "납부기한(현재TASK)",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "task_expire_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": "현재 TASK에 기입된 납부기한"
+    },
+    {
+      "iz_name": "다음 납부기한",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "next_expire_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "유지료납부기한일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "maintain_fee_limit_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "납부연차(이관연차)",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "pay_annual",
+      "direction": "both",
+      "format": "텍스트(VARCHAR 600)",
+      "tc_note": "데이터 정합성 TC 필수 — Ack·리마인더 수신 시 업데이트됨, 화면 표시값과 DB값 일치 확인"
+    },
+    {
+      "iz_name": "유지료납부일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "pay_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": ""
+    },
+    {
+      "iz_name": "유지여부",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "maintain_yn",
+      "direction": "both",
+      "format": "CHAR(1) — Y:권리유지 / N:권리포기",
+      "tc_note": "데이터 정합성 TC 필수 — IZ에서 설정, WIPSFee와 동기화 필요"
+    },
+    {
+      "iz_name": "유지료담당자",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "mbr_uid_maint",
+      "direction": "receive",
+      "format": "INTEGER(FK)",
+      "tc_note": "wipsfee* 계정 수동 로그인 TC 금지(MUST NOT)"
+    },
+    {
+      "iz_name": "의견/메모",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "memo",
+      "direction": "both",
+      "format": "텍스트(VARCHAR 2000)",
+      "tc_note": "데이터 정합성 TC 필수 — WIPSFee 송신 시 공동출원인과 결합: [공동출원인];[의견/메모]"
+    },
+    {
+      "iz_name": "우선권/PCT",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — 복수값 줄바꿈 처리, 연차정보입력 선택 건으로 업데이트됨"
+    },
+    {
+      "iz_name": "원출원",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — 연차정보입력 팝업 값 출력"
+    },
+    {
+      "iz_name": "공동출원인",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] N일 때 하이픈(-) 표시, Y일 때 입력박스 값 출력 — 분기 TC 필수"
+    },
+    {
+      "iz_name": "출원대리인",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] 협력담당자 접수 시 협력사→출원대리인 표시, 출원담당자 접수 시 공란 — 역할별 TC 필수"
+    },
+    {
+      "iz_name": "디자인번호",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] 1 출원번호 당 복수값 가능, 줄바꿈 처리"
+    }
+  ]
+}

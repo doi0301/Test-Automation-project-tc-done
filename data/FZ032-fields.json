@@ -1,0 +1,90 @@
+{
+  "screen_code": "FZ032",
+  "screen_name": "리마인더 출력 항목",
+  "db_tables": [
+    "ipazon.tbl_work_dtl_rght",
+    "ipazon.tbl_work_set_rght_fee"
+  ],
+  "fields": [
+    {
+      "iz_name": "권리유지 여부",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "maintain_yn",
+      "direction": "send",
+      "format": "CHAR(1) — Y:권리유지 / N:권리포기",
+      "tc_note": "IZ→WIPSFee 송신 — FZ034에서 입력된 상태값 반영. MUST NOT: 역방향 상태전이 TC 금지"
+    },
+    {
+      "iz_name": "납부연차",
+      "db_table": "ipazon.tbl_work_set_rght_fee",
+      "db_column": "pay_annual",
+      "direction": "receive",
+      "format": "텍스트(VARCHAR 600)",
+      "tc_note": "WIPSFee→IZ 수신 — 리마인더 발송 시 업데이트됨"
+    },
+    {
+      "iz_name": "납부마감일",
+      "db_table": "ipazon.tbl_work_set_rght_fee",
+      "db_column": "pay_dt",
+      "direction": "receive",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": "WIPSFee→IZ 수신"
+    },
+    {
+      "iz_name": "합계",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "통화코드+금액 — 예: KRW 500,000.00",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — 통화코드와 금액 병기 형식 TC 필수"
+    },
+    {
+      "iz_name": "관납료",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "통화코드+금액 — 예: KRW 500,000.00",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee→IZ 수신"
+    },
+    {
+      "iz_name": "현지대리인수수료",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "통화코드+금액 — 예: KRW 500,000.00",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee→IZ 수신"
+    },
+    {
+      "iz_name": "윕스수수료",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "통화코드+금액 — 예: KRW 500,000.00",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee→IZ 수신"
+    },
+    {
+      "iz_name": "리마인더 발송번호",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee→IZ 수신, FZ032-FZ041 연관관계 TC 필수"
+    },
+    {
+      "iz_name": "관리번호(패밀리번호)",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "텍스트",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee→IZ 수신"
+    },
+    {
+      "iz_name": "회신기한일",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "receive",
+      "format": "날짜",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee→IZ 수신"
+    }
+  ]
+}

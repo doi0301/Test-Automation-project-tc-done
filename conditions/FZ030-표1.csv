@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ030_01,수정요청 메일 트리거,FZ029 정상 처리 시,IPAZON 연동전용 리마인더 회신 재입력 안내 양식 발송,-,true

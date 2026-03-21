@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ020_01,상단 메뉴 클릭,신건 > 확인,-,신건 확인 화면 진입,-,true

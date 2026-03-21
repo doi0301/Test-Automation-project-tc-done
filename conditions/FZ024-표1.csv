@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ024_01,FZ023 Ack 발송 실행,연동 고객이 정상 Ack 완료 시,관련 이관/취소 데이터가 들어간 IPAZON 연동 Ack 템플릿 메일로 수신자에게 전송,-,true

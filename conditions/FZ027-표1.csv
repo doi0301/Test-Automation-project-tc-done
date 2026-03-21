@@ -1,0 +1,4 @@
+id,trigger,case,action,message,tc_generated
+FZ027_01,메일 발송 버튼 클릭,IPAZON 연동 ON & 연동 실패,메일 발송 중단 및 연동 실패 알림 출력,IPAZON 시스템과 연동이 원활하지 않아 요청을 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.,true
+FZ027_02,메일 발송 버튼 클릭,IPAZON 연동 ON & 연동 성공,기존 메일발송 로직 수행 및 상태변경 (검토중),-,true
+FZ027_03,메일 발송 버튼 클릭,IPAZON 연동 OFF,기존 리마인더 메일 발송 로직만 수행,-,true

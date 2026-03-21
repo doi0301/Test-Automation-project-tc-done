@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ048_01,디자인 건의 전산 WORK 생성 시,-,WORK 제목 맨 앞에 디자인 객체번호 포함하여 작명 후 생성 및 노출,-,true

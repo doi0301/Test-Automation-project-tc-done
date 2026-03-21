@@ -1,0 +1,5 @@
+id,trigger,case,action,message,tc_generated
+FZ006_01,메뉴 클릭,연차료 클릭,탭 출력 및 접수·현황 디폴트 표시,-,true
+FZ006_02,페이지 조회,처리권한이 없는 사용자 접속,모든 버튼 미출력,-,true
+FZ006_03,데이터 오류 발생,데이터 조회 및 API 조회 시 오류 발생,API 수신 차단 및 alert 출력,오류가 발생했습니다.,true
+FZ006_04,API 연동 오류 발생,접수/청구분류/리마인더회신 API 송수신 실패 시,alert 출력,API 오류가 발생했습니다.,true

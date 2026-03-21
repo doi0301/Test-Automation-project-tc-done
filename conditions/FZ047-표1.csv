@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ047_01,WIPSFee 청구발송 시그널 수신,-,단일 연차 납부건에 대응하는 신규 시스템 WORK 항목 생성,-,true

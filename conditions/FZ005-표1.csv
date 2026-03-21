@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ005_01,연동 OFF 옵션 후 저장,정상 처리 시 트리거,기재된 3종 수신자 리스트에게 일괄적으로 이용 중지 안내 메일 발송,-,true

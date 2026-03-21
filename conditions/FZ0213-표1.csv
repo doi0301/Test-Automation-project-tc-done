@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ0213_01,FZ0212의 접수취소 수행 정상 완료,-,요청고객에게 즉각적으로 접수취소 실패 안내 메일 발송,-,true

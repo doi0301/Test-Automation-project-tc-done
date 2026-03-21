@@ -1,0 +1,3 @@
+id,trigger,case,action,message,tc_generated
+FZ039_01,납부완료 버튼 클릭,API 통신 실패 시,납부 처리 중단 및 에러 알림,IPAZON 시스템과 연동이 원활하지 않아 요청을 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.,true
+FZ039_02,납부완료 버튼 클릭,API 통신 성공 시,API 전송 완료 및 건의 상태를 '납부완료'로 전환,-,true

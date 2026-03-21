@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ0162_01,화면(팝업) 붉어옴,정상,-,연차료서비스와 IPAZON의 서지 및 지분율 데이터가 대치되어 노출,-,true

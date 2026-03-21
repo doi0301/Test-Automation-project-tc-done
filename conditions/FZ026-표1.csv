@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ026_01,상단 메뉴 클릭,리마인더 > 리마인더발송 클릭,리마인더발송 화면 진입,-,true

@@ -1,0 +1,4 @@
+id,trigger,case,action,message,tc_generated
+FZ023_01,메일 발송 버튼 클릭,IPAZON 연동 상태가 OFF,API 송신 관련 로직 스킵 및 메일만 정상 발송,-,true
+FZ023_02,메일 발송 버튼 클릭,IPAZON 연동 ON 인 상태에서 API 단 전송 실패,[연동 실패 알림] 얼럿 노출 및 메일 발송 중단,IPAZON 시스템과 연동이 원활하지 않아 요청을 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.,true
+FZ023_03,메일 발송 버튼 클릭,IPAZON 연동 ON 인 상태에서 API 데이터 전송 성공,연차 등의 데이터를 동기화하고, 상태를 '접수완료'로 변경. 메일(FZ024) 발송 완료,-,true

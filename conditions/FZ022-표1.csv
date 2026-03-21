@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ022_01,상단 메뉴 클릭,신건 > Ack 발송,-,Ack 발송 관리 화면 진입,-,true

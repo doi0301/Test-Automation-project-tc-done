@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ018_01,신건접수 API 정상 수신 완료 시,-,사내 연차료 전담팀 이메일로 접수 완료 알림 메일 자동 송신,-,true

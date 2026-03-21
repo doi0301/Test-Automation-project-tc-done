@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ0031_01,연동 ON 플래그 발생,조건 충족 (시스템 자동 수행),명세서 기준 계정 데이터 및 그룹 매핑 생성. 초기화 메일은 미전송,-,true

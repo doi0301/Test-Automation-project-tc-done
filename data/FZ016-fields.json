@@ -1,0 +1,105 @@
+{
+  "screen_code": "FZ016",
+  "screen_name": "연차정보 입력 필수값",
+  "db_tables": [
+    "ipazon.tbl_work_dtl_rght"
+  ],
+  "fields": [
+    {
+      "iz_name": "국가",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "ctry",
+      "direction": "both",
+      "format": "텍스트(VARCHAR 100)",
+      "tc_note": "데이터 정합성 TC 필수 — IZ 표시값 → WIPSFee 송신 시 포함, 자동 매핑 확인 필요"
+    },
+    {
+      "iz_name": "출원번호",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "appl_num",
+      "direction": "both",
+      "format": "텍스트(VARCHAR 2000)",
+      "tc_note": "데이터 정합성 TC 필수 — WIPSFee 송신 필수값"
+    },
+    {
+      "iz_name": "출원일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "appl_dt",
+      "direction": "both",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": "데이터 정합성 TC 필수 — WIPSFee 송신 필수값"
+    },
+    {
+      "iz_name": "존속기간만료일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "expire_dt",
+      "direction": "both",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": "데이터 정합성 TC 필수 — WIPSFee 송신 필수값, Ack 수신 시 역방향 업데이트 가능"
+    },
+    {
+      "iz_name": "이관연차",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "pay_annual",
+      "direction": "send",
+      "format": "텍스트(VARCHAR 600)",
+      "tc_note": "사용자 직접 입력 → WIPSFee 송신 필수값. 빈 값 불가(필수)"
+    },
+    {
+      "iz_name": "이관연차납부마감일",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "maintain_fee_limit_dt",
+      "direction": "send",
+      "format": "날짜(YYYYMMDD)",
+      "tc_note": "사용자 직접 입력 → WIPSFee 송신 필수값. 빈 값 불가(필수)"
+    },
+    {
+      "iz_name": "PTA(연장일)",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "send",
+      "format": "숫자(일수)",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — 사용자 입력, WIPSFee 송신 대상"
+    },
+    {
+      "iz_name": "디자인번호",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "send",
+      "format": "텍스트",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — 사용자 입력, 복수 입력 가능 여부 확인"
+    },
+    {
+      "iz_name": "권리종류",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "both",
+      "format": "텍스트(코드값)",
+      "tc_note": "데이터 정합성 TC 필수 — [확인필요] DB 컬럼 매핑 불명확, WIPSFee 송신 필수값"
+    },
+    {
+      "iz_name": "청구항수",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "both",
+      "format": "숫자",
+      "tc_note": "데이터 정합성 TC 필수 — [확인필요] DB 컬럼 매핑 불명확, WIPSFee 송신 필수값"
+    },
+    {
+      "iz_name": "공동출원인",
+      "db_table": "[확인필요]",
+      "db_column": "[확인필요]",
+      "direction": "send",
+      "format": "텍스트",
+      "tc_note": "[확인필요] DB 컬럼 매핑 불명확 — WIPSFee 비고 컬럼에 의견/메모와 결합 송신: [공동출원인];[의견/메모]"
+    },
+    {
+      "iz_name": "의견/메모",
+      "db_table": "ipazon.tbl_work_dtl_rght",
+      "db_column": "memo",
+      "direction": "send",
+      "format": "텍스트(VARCHAR 2000)",
+      "tc_note": "WIPSFee 비고 컬럼에 공동출원인과 결합 송신: [공동출원인];[의견/메모]. 빈 값이면 미출력"
+    }
+  ]
+}

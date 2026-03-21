@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ0181_01,WIPSFee 담당자 정보 생성 수신,-,권한/유형 판별하여 담당자(일반/Agent 풀권한 vs [A]제한권한) 등록,-,true

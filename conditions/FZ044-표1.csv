@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ044_01,현황리스트 목록 출력,입금대기 상태로 청구발송된 건이 존재함,비용 리스트에도 'WIPS연차료' 상태명으로 해당 건들을 편입시켜 출력 수집,-,true

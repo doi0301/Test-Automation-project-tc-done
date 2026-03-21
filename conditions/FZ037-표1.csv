@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ037_01,FZ036 조건 부합,연동고객 청구서 메일 발송 시,IPAZON 전용 청구서 템플릿으로 발송,-,true

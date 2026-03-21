@@ -1,0 +1,4 @@
+id,trigger,case,action,message,tc_generated
+FZ0163_01,메일 발송,정상,-,연차료 팀(annual-ivc@wips.co.kr)으로 [IPAZON] 공동출원인 확인완료 메일 발송,-,true
+FZ0163_02,메일 본문 생성,수정요청(N) 및 입력사항 존재 시,-,메일 본문 내 결과값 밑에 수정사항이 줄바꿈되어 노출,-,true
+FZ0163_03,메일 본문 생성,수정사항 입력 없을 시,-,입력값 노출 생략,-,true

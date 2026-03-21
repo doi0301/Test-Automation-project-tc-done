@@ -1,0 +1,3 @@
+id,trigger,case,action,message,tc_generated
+FZ0191_01,WIPSFee 상태 변화 판단,공동고객 확인 요청 발송,세부상태를 '확인대기'로 규정 및 목록 진입,-,true
+FZ0191_02,WIPSFee 상태 변화 판단,요청에 대한 확인 완료/취소 회신,세부상태를 '확인완료'로 갱신 후 대기 목록에서 이탈,-,true

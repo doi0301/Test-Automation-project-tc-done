@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ035_01,상단 메뉴 클릭,청구 > 청구 클릭,청구발송 화면 진입,-,true

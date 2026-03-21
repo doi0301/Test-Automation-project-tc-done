@@ -1,0 +1,2 @@
+id,trigger,case,action,message,tc_generated
+FZ001_01,상단 메뉴 클릭,시스템관리 > 고객관리,-,고객상세보기 화면으로 이동하기 위한 진입점 노출,-,true

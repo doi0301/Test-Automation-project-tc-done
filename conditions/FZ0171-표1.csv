@@ -1,0 +1,3 @@
+id,trigger,case,action,message,tc_generated
+FZ0171_01,계정 연동 매핑 생성,IPAZON 대상이 자사|협력일반 권한,WIPSFee 연차료서비스 고객 담당자로 정상 매핑 (모든 권한 선택),-,true
+FZ0171_02,계정 연동 매핑 생성,IPAZON 대상이 협력|출원일반 권한,출원대리인으로 매핑하며 권한 축소 및 이름 앞 [A] 접두어 부착,-,true
