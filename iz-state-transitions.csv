@@ -23,4 +23,5 @@ from,to,trigger,actor,allowed,tc_type,mock_needed,tc_generated
 납부포기,납부완료,직접 전이 불가,none,false,,,
 납부포기,미납부,직접 전이 불가,none,false,,,
 접수취소,접수중,역방향 전이 불가,none,false,,,
+검토중,타사이관,리마인더회신_모든연차미이용,WIPSFee,true,예외,true,false
 검토완료,입금대기,전송 없이 직접 전이 불가,none,false,,,

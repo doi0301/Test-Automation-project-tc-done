@@ -1,4 +1,4 @@
-# TC Pilot — 신규 프로젝트 TC 추출 팀 온보딩 가이드
+# TCGen — 신규 프로젝트 TC 추출 팀 온보딩 가이드
 
 > **프로젝트**: 25IZ18 연차료연동 화면기획 (FZ001~FZ048, 총 62개 화면)
 > **방식**: 각자 전체 범위 독립 진행 → 결과 비교
@@ -31,7 +31,7 @@ Step 1            Step 2~4               Step 5~6
 
 ```
 tc-project-v2/
-└── tc-pilot/
+└── tc-gen/
     ├── RULES.md                      ← 규칙 체계 진입점 (건드리지 말 것)
     ├── SCREEN-INVENTORY.csv          ← 화면 목록
     ├── rules/
@@ -61,7 +61,7 @@ claude --version
 
 # 3. GitHub clone
 git clone https://github.com/doi0301/tc-project-v2.git
-cd tc-project-v2/tc-pilot
+cd tc-project-v2/tc-gen
 
 # 4. Playwright 설치 (자동화 테스트까지 할 경우)
 npm init -y
@@ -90,7 +90,7 @@ Step 6. Playwright              [AG + Claude Code]  AG: 브라우저 실행 / CC
 > **왜 Claude Code?** 파일을 직접 저장하는 작업. 터미널 네이티브.
 
 ```bash
-cd tc-project-v2/tc-pilot
+cd tc-project-v2/tc-gen
 claude
 ```
 
@@ -132,7 +132,7 @@ domain/ipazon-workflow-rules.md 를 생성해줘.
 > 각 화면 specs 파일 생성 후, 출력 항목·입력 필드가 있는 화면마다 실행합니다.
 > 예: FZ009(접수·현황 출력항목), FZ016(연차정보 입력 필수값)
 
-**준비 (1회)**: DB 명세서 xlsx 파일을 tc-pilot/ 폴더에 복사
+**준비 (1회)**: DB 명세서 xlsx 파일을 tc-gen/ 폴더에 복사
 
 **연차료 관련 테이블 목록 먼저 파악:**
 ```
@@ -243,7 +243,7 @@ pdftoppm -jpeg -r 120 기획서.pdf slides/slide
 
 ### agents/ 폴더 파일 안내
 
-`tc-pilot/agents/` 폴더에 각 에이전트용 지시 파일이 미리 작성되어 있습니다.
+`tc-gen/agents/` 폴더에 각 에이전트용 지시 파일이 미리 작성되어 있습니다.
 AG에서 에이전트를 생성할 때 이 파일 내용을 **초기 프롬프트로 붙여넣으면** 됩니다.
 
 | 파일 | 담당 그룹 | 화면 범위 |
@@ -262,7 +262,7 @@ AG는 프롬프트 한 줄로 자동 분기되지 않습니다. **[New Agent] �
 1. AG Agent Manager 열기
 
 2. [New Agent] 클릭 → Agent A 생성
-   Workspace: tc-project-v2/tc-pilot
+   Workspace: tc-project-v2/tc-gen
    Model: Claude Sonnet / Mode: Planning
    초기 프롬프트: agents/agent-A.md 파일 전체 내용 붙여넣기 후
    → "담당 화면 TC 생성 시작해줘" 추가 입력
@@ -306,7 +306,7 @@ AG 또는 Claude Code에서:
 > AG가 놓친 엣지 케이스를 Claude Code가 잡아주는 이중 검증 구조.
 
 ```bash
-cd tc-project-v2/tc-pilot
+cd tc-project-v2/tc-gen
 claude
 ```
 
