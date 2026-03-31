@@ -584,6 +584,32 @@ TC markdown → `.spec.ts` 변환 시 다음 매핑을 적용한다.
 - Phase 1 대상 TC 7건의 `.spec.ts` 파일 작성
 - `gen_tc_playwright.py` 변환기는 P2로 분류 (이번 스프린트에서는 수동 작성)
 
+#### 3.6.5 [P1] Playwright 실행 및 리포트 도출
+
+**목적:** 작성한 spec을 실제로 실행하여 통과/실패 결과를 HTML + JSON + Markdown으로 산출한다.
+
+**실행 전략 — Mock 모드 (DEV 서버 URL 미확정 기간):**
+
+실 DEV 서버 URL이 확정되기 전에는 각 spec 파일 내부에 `page.setContent()` + 인라인 mock HTML을 사용한다.  
+mock HTML은 TC 기대결과를 JavaScript로 구현하여 실제 validator/dialog 동작을 시뮬레이션한다.  
+URL이 확정되면 `page.setContent()` 블록을 `page.goto()` + 실제 셀렉터로 교체한다.
+
+| 모드 | 실행 명령 | 비고 |
+|------|----------|------|
+| Mock 실행 (로컬) | `npm run test:mock` | DEV 서버 불필요, 즉시 실행 가능 |
+| 실 서버 실행 | `npm run test:real` | `.env` 파일에 URL 필요 |
+| 리포트 열기 | `npm run report` | `test-results/playwright-report/index.html` |
+
+**리포트 산출물:**
+
+| 파일 | 형식 | 도구 |
+|------|------|------|
+| `test-results/playwright-report/index.html` | HTML (interactive) | Playwright built-in |
+| `test-results/results.json` | JSON | Playwright JSON reporter |
+| `test-results/playwright-summary.md` | Markdown | `scripts/gen-playwright-report.py` |
+
+**NFR-018:** Phase 1 spec 5건 전체가 mock 모드에서 실행되어 `playwright-report/index.html`이 발표 자료로 활용 가능해야 한다.
+
 ---
 
 ### 3.7 [P2] F-016: TC 생성 결과 자동 비교 리포트
@@ -625,6 +651,7 @@ TC markdown → `.spec.ts` 변환 시 다음 매핑을 적용한다.
 | NFR-015 | v2.0 TC를 생성하고 Excel로 출력하는 전체 과정이 5분 이내 시연 가능 |
 | NFR-016 | v1.0 vs v2.0 비교 리포트가 발표에 활용 가능 — **D-2 일정상 수동 비교표(Markdown)로 대체 허용**. `compare-tc-versions.py` 자동화는 F-016(P2)으로 분리 |
 | NFR-017 | Playwright Phase 1 spec 2건 이상이 실제 실행되어 발표에 시연 가능 |
+| NFR-018 | Phase 1 spec 5건 전체 mock 모드 실행 → `playwright-report/index.html` 발표 활용 가능 |
 
 ---
 

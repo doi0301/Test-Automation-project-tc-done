@@ -317,6 +317,89 @@ export const test = base.extend<{ loginAs: (role: string) => Promise<void> }>({
 | `FZ016-annuity-validation.spec.ts` | FZ016-TC-REG-1, REG-4 | 이관연차 소수점·대용량 입력 유효성 |
 | `alert-text-verification.spec.ts` | Alert-TC 선별 | Alert 문구 정확도 확인 |
 
+### 7.5 실행 방법 및 리포트 도출 (P1)
+
+#### 7.5.1 .env.example
+
+```dotenv
+# playwright/.env.example → 복사 후 .env 로 저장 (git 제외)
+WZ_BASE_URL=http://localhost:3000          # 실 DEV 서버 URL로 교체
+WZ_ADMIN_BASE_URL=http://localhost:3001
+WF_BASE_URL=http://localhost:3002
+TEST_PASSWORD=CHANGE_ME
+MOCK_MODE=true                             # false로 변경 시 실 서버 사용
+```
+
+#### 7.5.2 package.json scripts
+
+```json
+{
+  "scripts": {
+    "test":       "playwright test --project=mock",
+    "test:mock":  "MOCK_MODE=true playwright test --project=mock",
+    "test:real":  "playwright test --project=WZ",
+    "test:all":   "playwright test",
+    "report":     "playwright show-report ../test-results/playwright-report",
+    "report:md":  "python ../scripts/gen-playwright-report.py"
+  }
+}
+```
+
+#### 7.5.3 playwright.config.ts — mock project 추가
+
+```typescript
+projects: [
+  // Mock 모드: page.setContent() 기반, 서버 불필요
+  {
+    name: 'mock',
+    use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost' },
+    testMatch: '**/phase*/**/*.spec.ts',
+  },
+  // Real 모드: 실 DEV 서버 사용 (URL 환경변수 필요)
+  { name: 'WZ',       use: { baseURL: process.env.WZ_BASE_URL } },
+  { name: 'WZ-Admin', use: { baseURL: process.env.WZ_ADMIN_BASE_URL } },
+  { name: 'WF',       use: { baseURL: process.env.WF_BASE_URL } },
+]
+```
+
+#### 7.5.4 리포트 출력 경로
+
+| 산출물 | 경로 | 생성 조건 |
+|--------|------|---------|
+| HTML 리포트 | `test-results/playwright-report/index.html` | `npm test` 실행 후 |
+| JSON 결과 | `test-results/results.json` | `npm test` 실행 후 |
+| Markdown 요약 | `test-results/playwright-summary.md` | `npm run report:md` 실행 후 |
+| 실패 스크린샷 | `test-results/screenshots/` | 실패 케이스 자동 캡처 |
+
+#### 7.5.5 Mock 모드 spec 패턴
+
+실 서버 없이 실행 가능한 spec은 `page.setContent(MOCK_HTML)` 패턴을 사용한다.  
+MOCK_HTML은 TC 기대결과를 JavaScript로 구현하여 dialog/state 동작을 시뮬레이션한다.
+
+```typescript
+// Mock HTML 내 dialog 구현 예시 (FZ016)
+const MOCK_HTML = `
+<input name="transferAnnuity" />
+<button id="saveBtn">저장</button>
+<script>
+  saveBtn.onclick = () => {
+    const v = document.querySelector('[name=transferAnnuity]').value;
+    if (!v) { alert('입력되지 않은 필수항목이 있습니다.'); return; }
+    if (parseFloat(v) < 0) { alert('유효하지 않은 입력값입니다.'); return; }
+    if (parseFloat(v) > 999) { alert('입력값이 허용 범위를 초과하였습니다.'); return; }
+    alert('저장되었습니다.');
+  };
+</script>`;
+
+// spec 내 사용
+await page.setContent(MOCK_HTML);
+const msgs: string[] = [];
+page.on('dialog', async d => { msgs.push(d.message()); await d.accept(); });
+await page.fill('[name=transferAnnuity]', '');
+await page.click('#saveBtn');
+expect(msgs[0]).toBe('입력되지 않은 필수항목이 있습니다.');
+```
+
 ---
 
 ## 8. rules/ 파일 명세
